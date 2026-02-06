@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Nikocare | Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="sidebar.css" />
+</head>
+
+<body>
+  <!-- INLINE SIDEBAR -->
+  <div class="layout">
+    <!-- Sidebar Container for Injection -->
+    <div id="sidebar-container"></div>
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <button onclick="toggleSidebar()" class="menu-btn">
+          ☰
+        </button>
+        <div class="logo">Nikocare</div>
+        <span class="divider">|</span>
+        <span class="topbar-title">Dashboard</span>
+      </div>
+      <div class="topbar-right">
+        <span class="today-label">Today</span>
+        <span class="today-date" id="todayDate"></span>
+        <div class="user-badge">
+          <span class="user-initials">DA</span>
+          <span class="user-name">Dipsana</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="content">
+      <!-- Greeting / Heading -->
+      <section class="page-header">
+        <div>
+          <h1>Good evening, Dipsana 👋</h1>
+          <p class="subtitle">
+            Here’s a quick snapshot of your medicine routine for today.
+          </p>
+        </div>
+        <button class="btn primary-btn">+ Add Medicine</button>
+      </section>
+
+      <!-- Summary Cards -->
+      <section class="cards-grid">
+        <article class="card summary-card">
+          <div class="card-label">Total doses today</div>
+          <div class="card-value" id="totalDoses">6</div>
+          <div class="card-footer">All medicines scheduled for today.</div>
+        </article>
+
+        <article class="card summary-card taken">
+          <div class="card-label">Taken</div>
+          <div class="card-value" id="takenDoses">3</div>
+          <div class="card-footer">Great job! Keep going.</div>
+        </article>
+
+        <article class="card summary-card missed">
+          <div class="card-label">Missed</div>
+          <div class="card-value" id="missedDoses">1</div>
+          <div class="card-footer">Try not to miss the next ones.</div>
+        </article>
+
+        <article class="card summary-card upcoming">
+          <div class="card-label">Upcoming</div>
+          <div class="card-value" id="upcomingDoses">2</div>
+          <div class="card-footer">Stay ready for the next dose.</div>
+        </article>
+      </section>
+
+      <!-- Today's Schedule Table -->
+      <section class="table-section">
+        <div class="table-header-row">
+          <h2>Today’s Schedule</h2>
+          <span class="pill-label">Today</span>
+        </div>
+        <p class="table-subtitle">
+          Track which medicines are scheduled, taken, or missed today.
+        </p>
+
+        <div class="table-wrapper">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Medicine</th>
+                <th>Dosage</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleBody">
+              <!-- Example rows (static for now) -->
+              <tr>
+                <td>08:00 AM</td>
+                <td>Iron Tablet</td>
+                <td>1 tablet</td>
+                <td>Morning</td>
+                <td><span class="status-badge taken">Taken</span></td>
+                <td>
+                  <button class="btn ghost-btn" disabled>Done</button>
+                </td>
+              </tr>
+              <tr>
+                <td>12:00 PM</td>
+                <td>Folic Acid</td>
+                <td>1 tablet</td>
+                <td>Afternoon</td>
+                <td><span class="status-badge missed">Missed</span></td>
+                <td>
+                  <button class="btn ghost-btn">Mark taken</button>
+                </td>
+              </tr>
+              <tr>
+                <td>07:00 PM</td>
+                <td>Vitamin B6</td>
+                <td>1 tablet</td>
+                <td>Evening</td>
+                <td><span class="status-badge upcoming">Upcoming</span></td>
+                <td>
+                  <button class="btn ghost-btn">Mark taken</button>
+                </td>
+              </tr>
+              <tr>
+                <td>09:30 PM</td>
+                <td>Unisom (doxylamine)</td>
+                <td>½ tablet</td>
+                <td>Night</td>
+                <td><span class="status-badge upcoming">Upcoming</span></td>
+                <td>
+                  <button class="btn ghost-btn">Mark taken</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="sidebar-loader.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+
+</html>
