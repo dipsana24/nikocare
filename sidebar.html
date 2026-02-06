@@ -1,0 +1,41 @@
+<link rel="stylesheet" href="sidebar.css" />
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">Nikocare</div>
+    <p class="sidebar-tagline">Medicine reminders</p>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="dashboard.html" class="nav-link active">
+      <span class="nav-dot"></span>
+      <span>Dashboard</span>
+    </a>
+    <a href="add-medicine.html" class="nav-link">
+      <span class="nav-dot"></span>
+      <span>add medicine</span>
+    </a>
+    <a href="caretaker.html" class="nav-link">
+      <span class="nav-dot"></span>
+      <span>Caretaker</span>
+    </a>
+    <a href="refill-alerts.html" class="nav-link">
+      <span class="nav-dot"></span>
+      <span>Refill alerts</span>
+    </a>
+    <a href="settings.html" class="nav-link">
+      <span class="nav-dot"></span>
+      <span>Settings</span>
+    </a>
+  </nav>
+
+  <button id="logoutBtn" class="sidebar-logout" type="button">Logout</button>
+
+  <script>
+    const logoutBtn = document.getElementById("logoutBtn");
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", function () {
+        window.location.href = "index.html"; // or "../index.html" if in subfolder
+      });
+    }
+  </script>
+</aside>
