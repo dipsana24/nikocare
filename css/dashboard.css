@@ -119,6 +119,20 @@ body {
   padding: 1.5rem 1.7rem 2rem;
 }
 
+@media (min-width: 900px) {
+  .content {
+    margin-left: 260px;
+    /* Match caretaker.css spacing */
+  }
+
+  .topbar {
+    margin-left: 260px;
+    /* Match caretaker.css spacing */
+    width: calc(100% - 260px);
+    /* Ensure it doesn't overflow */
+  }
+}
+
 /* Header section */
 .page-header {
   display: flex;

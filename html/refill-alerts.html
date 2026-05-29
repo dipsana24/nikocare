@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Refill Alerts</title>
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/sidebar.css" />
+    <link rel="stylesheet" href="../css/refill-alerts.css" />
+</head>
+
+<body>
+    <div class="layout">
+        <!-- Sidebar Container for Injection -->
+        <div id="sidebar-container"></div>
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button onclick="toggleSidebar()" class="menu-btn">
+                    ☰
+                </button>
+                <div class="logo">Nikocare</div>
+                <span class="divider">|</span>
+                <span class="topbar-title">Refill Alerts</span>
+            </div>
+            <div class="topbar-right">
+                <span class="today-label">Today</span>
+                <span class="today-date" id="todayDate"></span>
+                <div class="user-badge">
+                    <span class="user-initials">DA</span>
+                    <span class="user-name">Dipsana</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="content">
+            <!-- Page Header -->
+            <section class="page-header">
+                <div>
+                    <h1>Refill Alerts</h1>
+                    <p class="subtitle">
+                        Keep track of your remaining pills and receive warnings when they run low.
+                    </p>
+                </div>
+                <button class="btn primary-btn" onclick="window.location.href='add-medicine.html'">+ Add Medicine</button>
+            </section>
+
+            <div class="grid">
+                <!-- Form -->
+                <section class="card">
+                    <h2>Add Refill Tracker</h2>
+
+                    <form id="refillForm">
+                        <div class="row">
+                            <label>
+                                Medicine Name *
+                                <input type="text" id="name" placeholder="e.g., Metformin" required />
+                            </label>
+
+                            <label>
+                                Dosage (optional)
+                                <input type="text" id="dosage" placeholder="e.g., 500 mg" />
+                            </label>
+                        </div>
+
+                        <div class="row">
+                            <label>
+                                Pills Left Now *
+                                <input type="number" id="pillsLeft" min="0" step="1" required />
+                            </label>
+
+                            <label>
+                                Pills Per Day *
+                                <input type="number" id="pillsPerDay" min="0.1" step="0.1" required />
+                            </label>
+                        </div>
+
+                        <div class="row">
+                            <label>
+                                Alert When Pills Left ≤ *
+                                <input type="number" id="threshold" min="0" step="1" value="5" required />
+                            </label>
+
+                            <label>
+                                Start Date
+                                <input type="date" id="startDate" />
+                            </label>
+                        </div>
+
+                        <div class="actions">
+                            <button class="btn primary-btn" type="submit">Save Tracker</button>
+                            <button class="btn ghost-btn" type="button" id="clearBtn">Clear</button>
+                        </div>
+
+                        <p class="hint">
+                            Tip: When pills left becomes ≤ threshold, it will show <b>LOW</b>.
+                        </p>
+                    </form>
+                </section>
+
+                <!-- List -->
+                <section class="card">
+                    <h2>My Refill Trackers</h2>
+                    <div id="list" class="list"></div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/sidebar-loader.js"></script>
+    <script src="../js/refill-alerts.js"></script>
+</body>
+
+</html>

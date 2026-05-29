@@ -1,0 +1,126 @@
+/* Settings page styles matching dashboard UI */
+
+.settings-icon {
+    font-size: 32px;
+    line-height: 1.2;
+}
+
+.settings-section {
+    margin-top: 24px;
+}
+
+.settings-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 22px;
+}
+
+.settings-panel {
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    background: #ffffff;
+    padding: 20px;
+}
+
+.settings-panel h3 {
+    margin: 0 0 16px;
+    color: #0f172a;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 0.6rem;
+  background: #f9fafb;
+  color: #0f172a;
+  font-size: 0.9rem;
+  padding: 0.65rem 0.75rem;
+  outline: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+  background-color: #ffffff;
+}
+
+.settings-table td:nth-child(2) {
+  color: #64748b;
+}
+
+/* Toggle Switch */
+.switch {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.switch input {
+  display: none;
+}
+
+.switch span {
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  position: relative;
+  transition: background 0.2s ease;
+}
+
+.switch span::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  transition: transform 0.2s ease;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+}
+
+.switch input:checked + span {
+  background: #4f46e5;
+}
+
+.switch input:checked + span::after {
+  transform: translateX(20px);
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+
+    .settings-form-grid,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}

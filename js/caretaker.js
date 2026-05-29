@@ -1,6 +1,14 @@
 // Load the sidebar
 loadSidebar("sidebar-container");
 
+// Set today's date in topbar
+const todayDateSpan = document.getElementById("todayDate");
+if (todayDateSpan) {
+  const today = new Date();
+  const options = { weekday: "short", month: "short", day: "numeric" };
+  todayDateSpan.textContent = today.toLocaleDateString(undefined, options);
+}
+
 // toggleSidebar is now provided by sidebar-loader.js
 
 // Handle Add Caretaker form submission

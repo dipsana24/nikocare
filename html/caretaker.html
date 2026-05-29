@@ -3,14 +3,14 @@
 
 <head>
   <meta charset="UTF-8" />
-  <title>NikoCare | Caretaker</title>
+  <title>Nikocare | Caretaker</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Sidebar styles (your global sidebar.css) -->
 
   <!-- Page styles -->
-  <link rel="stylesheet" href="caretaker.css" />
-  <link rel="stylesheet" href="sidebar.css" />
+  <link rel="stylesheet" href="../css/caretaker.css" />
+  <link rel="stylesheet" href="../css/sidebar.css" />
 </head>
 
 <body>
@@ -39,10 +39,19 @@
 
     <!-- MAIN CONTENT -->
     <main class="content">
-      <h1>Caretaker</h1>
+      <!-- Page Header -->
+      <section class="page-header">
+        <div>
+          <h1>Caretaker</h1>
+          <p class="subtitle">
+            Manage your caretakers and set up notification preferences for your health team.
+          </p>
+        </div>
+        <button class="btn primary-btn" onclick="window.location.href='add-medicine.html'">+ Add Medicine</button>
+      </section>
 
       <!-- Add Caretaker Card -->
-      <main class="card">
+      <section class="card">
         <h3>Add Caretaker</h3>
 
         <form id="caretakerForm">
@@ -75,9 +84,9 @@
             </select>
           </div>
 
-          <button type="submit">Add Caretaker</button>
+          <button type="submit" class="btn primary-btn">Add Caretaker</button>
         </form>
-      </main>
+      </section>
 
       <!-- Caretaker List Card -->
       <div class="card">
@@ -108,8 +117,8 @@
     </main>
 
     <!-- Page JS (no redirect, just form logic) -->
-    <script src="sidebar-loader.js"></script>
-    <script src="caretaker.js"></script>
+    <script src="../js/sidebar-loader.js"></script>
+    <script src="../js/caretaker.js"></script>
   </div>
 </body>
 

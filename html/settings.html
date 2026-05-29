@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Nikocare | Settings</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Same dashboard/sidebar CSS -->
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/sidebar.css" />
+
+    <!-- Settings CSS -->
+    <link rel="stylesheet" href="../css/settings.css" />
+</head>
+
+<body>
+    <div class="layout">
+        <!-- Sidebar Container for Injection -->
+        <div id="sidebar-container"></div>
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button onclick="toggleSidebar()" class="menu-btn" aria-label="Toggle sidebar">
+                    ☰
+                </button>
+                <div class="logo">Nikocare</div>
+                <span class="divider">|</span>
+                <span class="topbar-title">Settings</span>
+            </div>
+
+            <div class="topbar-right">
+                <span class="today-label">Today</span>
+                <span class="today-date" id="todayDate"></span>
+                <div class="user-badge">
+                    <span class="user-initials">DA</span>
+                    <span class="user-name">Dipsana</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="content">
+            <!-- Page Header -->
+            <section class="page-header">
+                <div>
+                    <h1>Settings</h1>
+                    <p class="subtitle">
+                        Manage your profile, medicine reminders, notifications, and privacy preferences.
+                    </p>
+                </div>
+                <button class="btn primary-btn" id="saveSettingsBtn">Save Changes</button>
+            </section>
+
+            <!-- Summary Cards -->
+            <section class="cards-grid">
+                <article class="card summary-card">
+                    <div class="card-label">Profile</div>
+                    <div class="card-value settings-icon">👤</div>
+                    <div class="card-footer">Update personal details.</div>
+                </article>
+
+                <article class="card summary-card taken">
+                    <div class="card-label">Reminders</div>
+                    <div class="card-value settings-icon">⏰</div>
+                    <div class="card-footer">Control dose alerts.</div>
+                </article>
+
+                <article class="card summary-card missed">
+                    <div class="card-label">Notifications</div>
+                    <div class="card-value settings-icon">🔔</div>
+                    <div class="card-footer">Choose alert methods.</div>
+                </article>
+
+                <article class="card summary-card upcoming">
+                    <div class="card-label">Privacy</div>
+                    <div class="card-value settings-icon">🔒</div>
+                    <div class="card-footer">Manage access settings.</div>
+                </article>
+            </section>
+
+            <!-- Account Settings -->
+            <section class="table-section settings-section">
+                <div class="table-header-row">
+                    <h2>Account Settings</h2>
+                    <span class="pill-label">Active</span>
+                </div>
+
+                <p class="table-subtitle">
+                    Keep your personal information and reminder preferences up to date.
+                </p>
+
+                <div class="settings-form-grid">
+                    <div class="settings-panel">
+                        <h3>Profile Information</h3>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
+                                <input type="text" id="fullName" value="Dipsana Adhikari" />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" value="dipsana@example.com" />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" value="+1 000 000 0000" />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="timezone">Time Zone</label>
+                                <select id="timezone">
+                                    <option selected>Asia/Kathmandu</option>
+                                    <option>America/New_York</option>
+                                    <option>America/Chicago</option>
+                                    <option>America/Los_Angeles</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-panel">
+                        <h3>Reminder Preferences</h3>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="defaultReminder">Default Reminder</label>
+                                <select id="defaultReminder">
+                                    <option>At dose time</option>
+                                    <option selected>10 minutes before</option>
+                                    <option>15 minutes before</option>
+                                    <option>30 minutes before</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="missedDoseAlert">Missed Dose Alert</label>
+                                <select id="missedDoseAlert">
+                                    <option>After 10 minutes</option>
+                                    <option selected>After 30 minutes</option>
+                                    <option>After 1 hour</option>
+                                    <option>Do not alert</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="soundAlert">Reminder Sound</label>
+                                <select id="soundAlert">
+                                    <option selected>Soft Bell</option>
+                                    <option>Classic Alert</option>
+                                    <option>Vibration Only</option>
+                                    <option>Silent</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="language">Language</label>
+                                <select id="language">
+                                    <option selected>English</option>
+                                    <option>Nepali</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Notification Table -->
+            <section class="table-section">
+                <div class="table-header-row">
+                    <h2>Notification & Privacy Controls</h2>
+                    <span class="pill-label">Settings</span>
+                </div>
+
+                <p class="table-subtitle">
+                    Turn individual preferences on or off based on your needs.
+                </p>
+
+                <div class="table-wrapper">
+                    <table class="schedule-table settings-table">
+                        <thead>
+                            <tr>
+                                <th>Setting</th>
+                                <th>Description</th>
+                                <th>Category</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>App Notifications</td>
+                                <td>Show medicine reminders inside Nikocare.</td>
+                                <td>Notifications</td>
+                                <td><span class="status-badge taken">Enabled</span></td>
+                                <td>
+                                    <label class="switch">
+                                        <input type="checkbox" id="appNotifications" checked />
+                                        <span></span>
+                                    </label>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Email Summary</td>
+                                <td>Send daily medicine summary by email.</td>
+                                <td>Notifications</td>
+                                <td><span class="status-badge upcoming">Optional</span></td>
+                                <td>
+                                    <label class="switch">
+                                        <input type="checkbox" id="emailSummary" />
+                                        <span></span>
+                                    </label>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Refill Reminder</td>
+                                <td>Alert when medicine quantity is running low.</td>
+                                <td>Reminders</td>
+                                <td><span class="status-badge taken">Enabled</span></td>
+                                <td>
+                                    <label class="switch">
+                                        <input type="checkbox" id="refillReminder" checked />
+                                        <span></span>
+                                    </label>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Caregiver Access</td>
+                                <td>Allow approved caregiver to view your schedule.</td>
+                                <td>Privacy</td>
+                                <td><span class="status-badge taken">Enabled</span></td>
+                                <td>
+                                    <label class="switch">
+                                        <input type="checkbox" id="caregiverAccess" checked />
+                                        <span></span>
+                                    </label>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Hide Medicine Names</td>
+                                <td>Show only dose time and status on dashboard.</td>
+                                <td>Privacy</td>
+                                <td><span class="status-badge missed">Disabled</span></td>
+                                <td>
+                                    <label class="switch">
+                                        <input type="checkbox" id="hideMedicineNames" />
+                                        <span></span>
+                                    </label>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/sidebar-loader.js"></script>
+    <script src="../js/settings.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Nikocare | Add Medicine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../css/add-medicine.css" />
+  <link rel="stylesheet" href="../css/sidebar.css" />
+</head>
+
+<body>
+  <div class="layout">
+    <!-- Sidebar Container for Injection -->
+    <div id="sidebar-container"></div>
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <button onclick="toggleSidebar()" class="menu-btn">
+          ☰
+        </button>
+        <div class="logo">Nikocare</div>
+        <span class="divider">|</span>
+        <span class="topbar-title">Add Medicine</span>
+      </div>
+      <div class="topbar-right">
+        <span class="today-label">Today</span>
+        <span class="today-date" id="todayDate"></span>
+        <div class="user-badge">
+          <span class="user-initials">DA</span>
+          <span class="user-name">Dipsana</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="content">
+      <section class="card">
+        <header class="card-header">
+          <div>
+            <h1>Add new medicine</h1>
+            <p class="subtitle">
+              Set up reminders for this medicine, including dosage, time, and
+              refill alerts.
+            </p>
+          </div>
+        </header>
+
+        <form id="addMedicineForm" class="form-grid">
+          <!-- LEFT COLUMN -->
+          <div class="form-column">
+            <div class="form-group">
+              <label for="medName">Medicine name <span class="required">*</span></label>
+              <input type="text" id="medName" name="medName" placeholder="e.g. Iron Tablet" required />
+            </div>
+
+            <div class="form-group">
+              <label for="medType">Type</label>
+              <select id="medType" name="medType">
+                <option value="">Select type</option>
+                <option value="tablet">Tablet</option>
+                <option value="capsule">Capsule</option>
+                <option value="syrup">Syrup</option>
+                <option value="injection">Injection</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="dosage">Dosage <span class="hint">(how much)</span></label>
+                <input type="text" id="dosage" name="dosage" placeholder="e.g. 1 tablet" />
+              </div>
+              <div class="form-group">
+                <label for="strength">Strength</label>
+                <input type="text" id="strength" name="strength" placeholder="e.g. 50 mg" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="notes">Notes (optional)</label>
+              <textarea id="notes" name="notes" rows="3"
+                placeholder="Any special instructions (before food, with water, etc.)"></textarea>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN -->
+          <div class="form-column">
+            <div class="form-group">
+              <label>When to take <span class="required">*</span></label>
+              <div class="time-row">
+                <div class="time-chip">
+                  <input type="checkbox" id="timeMorning" name="timeOfDay" value="morning" />
+                  <label for="timeMorning">Morning</label>
+                </div>
+                <div class="time-chip">
+                  <input type="checkbox" id="timeAfternoon" name="timeOfDay" value="afternoon" />
+                  <label for="timeAfternoon">Afternoon</label>
+                </div>
+                <div class="time-chip">
+                  <input type="checkbox" id="timeEvening" name="timeOfDay" value="evening" />
+                  <label for="timeEvening">Evening</label>
+                </div>
+                <div class="time-chip">
+                  <input type="checkbox" id="timeNight" name="timeOfDay" value="night" />
+                  <label for="timeNight">Night</label>
+                </div>
+              </div>
+              <small class="hint">
+                You can select more than one (e.g. morning and night).
+              </small>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="startDate">Start date</label>
+                <input type="date" id="startDate" name="startDate" />
+              </div>
+              <div class="form-group">
+                <label for="endDate">End date (optional)</label>
+                <input type="date" id="endDate" name="endDate" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="frequency">Frequency</label>
+              <select id="frequency" name="frequency">
+                <option value="daily">Every day</option>
+                <option value="alternate">Every alternate day</option>
+                <option value="weekly">Specific days of week</option>
+                <option value="custom">Custom</option>
+              </select>
+            </div>
+
+            <div class="form-group refill-group">
+              <div class="refill-header">
+                <label>Refill alert</label>
+                <label class="switch">
+                  <input type="checkbox" id="refillToggle" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="refill-body" id="refillFields">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="totalQuantity">Total quantity (current strip/bottle)</label>
+                    <input type="number" id="totalQuantity" name="totalQuantity" min="1" placeholder="e.g. 30" />
+                  </div>
+                  <div class="form-group">
+                    <label for="refillThreshold">Alert when left ≤</label>
+                    <input type="number" id="refillThreshold" name="refillThreshold" min="1" placeholder="e.g. 5" />
+                  </div>
+                </div>
+                <small class="hint">
+                  Example: If total = 30 and alert = 5, you’ll get a reminder
+                  when only 5 are left.
+                </small>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACTIONS -->
+          <div class="form-actions">
+            <button type="button" class="btn ghost-btn" onclick="window.location.href = 'dashboard.html'">
+              Cancel
+            </button>
+            <button type="submit" class="btn primary-btn">
+              Save medicine
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/sidebar-loader.js"></script>
+  <script src="../js/add-medicine.js"></script>
+</body>
+
+</html>

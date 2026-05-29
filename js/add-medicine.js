@@ -1,3 +1,14 @@
+// Load Sidebar
+loadSidebar("sidebar-container");
+
+// Set today's date in topbar
+const todayDateSpan = document.getElementById("todayDate");
+if (todayDateSpan) {
+  const today = new Date();
+  const options = { weekday: "short", month: "short", day: "numeric" };
+  todayDateSpan.textContent = today.toLocaleDateString(undefined, options);
+}
+
 const form = document.getElementById("addMedicineForm");
 const refillToggle = document.getElementById("refillToggle");
 const refillFields = document.getElementById("refillFields");
